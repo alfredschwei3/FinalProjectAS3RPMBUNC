@@ -12,9 +12,9 @@ public Book() {
     
     }
 
-    public String setTitle(){
+    public String setTitle(String bookTitleM){
         
-        this.bookTitle = bookTitle;
+        this.bookTitle = bookTitleM;
 
         return bookTitle;
     }
@@ -23,7 +23,7 @@ public Book() {
 
         this.authorName = authorNameM;
         
-        return authorName;
+        return this.authorName;
     }
 
     public int setID(int IDM){
@@ -34,9 +34,9 @@ public Book() {
 
     }
 
-    public String[] setKeywords(String keywordsm){
+    public String[] setKeywords(String keywordsM){
 
-        this.keywords = keywordsm.split(",");
+        this.keywords = keywordsM.split(",");
 
         return this.keywords;
         

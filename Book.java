@@ -1,3 +1,4 @@
+
 public class Book {
     private String bookTitle;
     private String authorName;
@@ -6,23 +7,50 @@ public class Book {
 
 
 
-public Book(String bookTitleM, String authorNameM, int IDM, String keywordsM) {
-    this.bookTitle = bookTitleM;
-    this.authorName = authorNameM;
-    this.ID = IDM;
-    this.keywords = keywordsM.split(",");
+public Book(int IDM, String bookTitleM, String authorNameM,  String keywordsM) {
+    
+    }
+
+    public String setTitle(){
+        
+        this.bookTitle = bookTitle;
+
+        return bookTitle;
+    }
+
+    public String setAuthor() {
+
+        this.authorName = authorNameM;
+        
+        return authorName;
+    }
+
+    public int setID(){
+        
+        this.ID= IDM;
+        
+        return ID;
 
     }
 
+    public String[] setKeywords(){
+        
+        this.keywords = keywordsM.split(",");
+        
+        return keywords;
+
+    }
+
+    
     public String getTitle() {
         return bookTitle;
     }
 
-    public String getaName() {
+    public String getName() {
         return authorName;
     }
 
-    public int ID() {
+    public int getID() {
         return ID;
     }
 
@@ -30,16 +58,7 @@ public Book(String bookTitleM, String authorNameM, int IDM, String keywordsM) {
         return keywords;
     }
 
-
-
-
-
-
-
-
-
-
-
 }
+
 
 

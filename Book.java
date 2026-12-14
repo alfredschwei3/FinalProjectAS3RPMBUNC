@@ -1,3 +1,4 @@
+package FinalProjectAS3RPMBUNC;
 
 public class Book {
     private String bookTitle;
@@ -7,7 +8,7 @@ public class Book {
 
 
 
-public Book(int IDM, String bookTitleM, String authorNameM,  String keywordsM) {
+public Book() {
     
     }
 
@@ -18,47 +19,46 @@ public Book(int IDM, String bookTitleM, String authorNameM,  String keywordsM) {
         return bookTitle;
     }
 
-    public String setAuthor() {
+    public String setAuthor(String authorNameM) {
 
         this.authorName = authorNameM;
         
         return authorName;
     }
 
-    public int setID(){
+    public int setID(int IDM){
         
         this.ID= IDM;
         
-        return ID;
+        return this.ID;
 
     }
 
-    public String[] setKeywords(){
-        
-        this.keywords = keywordsM.split(",");
-        
-        return keywords;
+    public String[] setKeywords(String keywordsm){
 
+        this.keywords = keywordsm.split(",");
+
+        return this.keywords;
+        
     }
 
     
     public String getTitle() {
-        return bookTitle;
+        return this.bookTitle;
     }
 
     public String getName() {
-        return authorName;
+        return this.authorName;
     }
 
     public int getID() {
-        return ID;
+        return this.ID;
     }
 
     public String[] getKeywordStrings() {
-        return keywords;
+        return this.keywords;
     }
 
 }
-
 
 

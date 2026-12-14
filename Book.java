@@ -1,5 +1,3 @@
-package FinalProjectAS3RPMBUNC;
-
 public class Book {
     private String bookTitle;
     private String authorName;
@@ -12,9 +10,9 @@ public Book() {
     
     }
 
-    public String setTitle(){
+    public String setTitle(String bookTitleM){
         
-        this.bookTitle = bookTitle;
+        this.bookTitle = bookTitleM;
 
         return bookTitle;
     }
@@ -28,15 +26,15 @@ public Book() {
 
     public int setID(int IDM){
         
-        this.ID= IDM;
+        this.ID = IDM;
         
         return this.ID;
 
     }
 
-    public String[] setKeywords(String keywordsm){
+    public String[] setKeywords(String keywordsM){
 
-        this.keywords = keywordsm.split(",");
+        this.keywords = keywordsM.split(",");
 
         return this.keywords;
         

@@ -1,13 +1,23 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
 public class Library{
 
-    public static String[] libraryBooks = "librarybooks.txt".split("//R");
+    
+    
 
-    public static void loadBooks(int j){
-        //books.setID(Integer.parseInt(libraryBooks[j]));
-        //books.setTitle(libraryBooks[j + 1]);
-        //books.setAuthor(libraryBooks[j + 2]);
-        //books.setKeywords(libraryBooks[j + 3]);
+    
+    public static void loadBooks(){
+
     }
+    
 
     public void getAllBooks(){
 
@@ -37,11 +47,27 @@ public class Library{
         
     }
 
-    public static void main(String[] args){
-        //for (int i = 1; i == Integer.parseInt(librarybooks[0]); i += 4){
-        //Book books = new Book();
-        //loadBooks(i);
-        //}
+    public static void main(String[] args) throws FileNotFoundException{
+
+        File libraryBooksFile = new File("librarybooks.txt");
+        
+        try(Scanner fileScanner = new Scanner(libraryBooksFile)){
+            String firstLine = fileScanner.nextLine();
+            while(fileScanner.hasNextLine()){
+                Book books = new Book();
+                books.setID(Integer.valueOf(fileScanner.nextLine()));
+                books.setTitle(fileScanner.nextLine());
+                books.setAuthor(fileScanner.nextLine());
+                books.setKeywords(fileScanner.nextLine());
+                System.out.println(books.getID());
+                System.out.println(books.getTitle());
+                System.out.println(books.getName());
+                System.out.println(books.getKeywordStrings());
+            }          
+        }
+
+        
+    
     }
 
 }

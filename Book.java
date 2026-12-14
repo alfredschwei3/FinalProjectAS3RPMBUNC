@@ -21,7 +21,7 @@ public Book() {
 
         this.authorName = authorNameM;
         
-        return authorName;
+        return this.authorName;
     }
 
     public int setID(int IDM){

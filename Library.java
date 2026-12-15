@@ -34,7 +34,56 @@ public class Library{
         List<Book> booksList;
         booksList = new ArrayList<Book>();
 
+        Scanner scannerChoice = new Scanner(System.in);
+        System.out.println("What would you like to search for?");
+        System.out.println("1. return a list of all books in the library.");
+        System.out.println("2. remove a book from the books list.");
+        System.out.println("3. Search for a book by ID.");
+        System.out.println("4. return a list of every keyword used in the library");
+        System.out.println("5. return a list of all books that were written by an author");
+        System.out.println("6. return a list of all books that have a keyword");
+        System.out.println("7. return a list of all books that contain a search term.");
+        int choice = scannerChoice.nextInt();
+        library.getBookById(booksList, UserInputID);
+        scannerChoice.close();
+
+        if(choice == 1){
+            library.getAllBooks();
+        }
+        else if(choice == 2){
+            library.removeBook();
         
+        }
+        else if(choice == 3){
+           Scanner scannerID = new Scanner(System.in);
+            System.out.println("What ID is the book you're looking for?");
+            int UserInputID = scannerID.nextInt();
+            library.getBookById(booksList, UserInputID);
+            scannerID.close();
+        }
+        else if(choice == 4){
+            library.getAllKeywords();
+        }
+        else if(choice == 5){
+            Scanner scannerAuthor = new Scanner(System.in);
+            System.out.println("What author would you like to search for?");
+            String UserInputAuthor = scannerAuthor.nextLine();
+            String[] allBooksByAuthor = getAllBooksByAuthor(booksList, UserInputAuthor);
+            scannerAuthor.close();
+        }
+        else if(choice == 6){
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("What keyword would you like to search for?");
+            String UserInput = scanner.nextLine();
+            String[] allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
+            scanner.close();
+        }
+        else if(choice == 7){
+            library.getAllBooksWithTitleLike();
+        }
+        else{
+            System.out.println("not a valid choice, pick again")
+        }
         
         
         try(Scanner fileScanner = new Scanner(loadBooks("librarybooks.txt"))){

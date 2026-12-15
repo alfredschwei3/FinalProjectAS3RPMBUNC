@@ -12,24 +12,28 @@ public Book() {
     }
 
     //This sets the book title
+    //@param bootTitleM is the book title
     public void setTitle(String bookTitleM){
         
         this.bookTitle = bookTitleM;
     }
 
     //This sets the author name
+    // @param authorNameM is the author name
     public void setAuthor(String authorNameM) {
 
         this.authorName = authorNameM;
     }
 
-    //Thi sets the ID
+    //This sets the ID
+    // @param IDM is the ID
     public void setID(int IDM){
         
         this.ID = IDM;
     }
 
     //This sets the keywords using a string split to split them up
+    //@param keywordsM is the keywords that comes in
     public void setKeywords(String keywordsM){
 
         this.keywords = keywordsM.split(",");

@@ -5,10 +5,40 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Scanner;
+import java.util.Set;
 
 public class Library{
+
+    public static void main(String[] args) throws FileNotFoundException{
+        Library library = new Library();
+        List<Book> booksList;
+        booksList = new ArrayList<Book>();
+
+        
+        
+        
+        try(Scanner fileScanner = new Scanner(loadBooks("librarybooks.txt"))){
+            String firstLine = fileScanner.nextLine();
+            
+            while(fileScanner.hasNextLine()){
+                Book books = new Book();
+                books.setID(Integer.valueOf(fileScanner.nextLine()));
+                books.setTitle(fileScanner.nextLine());
+                books.setAuthor(fileScanner.nextLine());
+                books.setKeywords(fileScanner.nextLine());
+                booksList.add(books);
+            }          
+        }
+
+        //System.out.println(booksList.size());
+        System.out.println(getAllKeywords(booksList)[40]);//fantasy fiction
+        //System.out.println(getAllKeywords(booksList)[21]);//greek mythology
+        
+    }
 
     public static File loadBooks(String fileNameM){
         File libraryBooksFile = new File(fileNameM);
@@ -39,12 +69,16 @@ public class Library{
     */
 
     public static String[] getAllKeywords(List<Book> booksListM){
-        String[] keyWords;
-        for(int i = 0; i == booksListM.size(); i++){
-            booksListM.get(i).getKeywordStrings();
-
+        String[] keyWords = new String[1200];
+        for (int i = 0; i < 212; i++){
+            for (int j = 0; j < booksListM.get(i).getKeywordStrings().length; j++){
+                String[] tKeyWords = booksListM.get(i).getKeywordStrings();
+                keyWords[i + j] = tKeyWords[j];
+            }
         }
-        return booksListM.get(0).getKeywordStrings();
+        String[] noDupKeyWords = Arrays.stream(keyWords).distinct().toArray(String[]::new);
+
+        return noDupKeyWords;
     }
 
     /*
@@ -67,34 +101,6 @@ public class Library{
 
     public void getAllBooksWithTitleLike(){
         
-    }
-
-    public static void main(String[] args) throws FileNotFoundException{
-        Library library = new Library();
-        List<Book> booksList;
-        booksList = new ArrayList<Book>();
-
-        
-        
-        
-        try(Scanner fileScanner = new Scanner(loadBooks("librarybooks.txt"))){
-            String firstLine = fileScanner.nextLine();
-            
-            while(fileScanner.hasNextLine()){
-                Book books = new Book();
-                books.setID(Integer.valueOf(fileScanner.nextLine()));
-                books.setTitle(fileScanner.nextLine());
-                books.setAuthor(fileScanner.nextLine());
-                books.setKeywords(fileScanner.nextLine());
-                booksList.add(books);
-            }          
-        }
-
-        String[] keyWords = getAllKeywords(booksList);
-        System.out.println(keyWords[0]);
-        System.out.println(keyWords[1]);
-        
-    
     }
 
 }

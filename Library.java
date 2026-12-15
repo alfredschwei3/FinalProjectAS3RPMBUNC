@@ -95,7 +95,7 @@ public class Library{
 
     public static String[] getAllKeywords(List<Book> booksListM){
         String[] keyWords = new String[1200];
-        for (int i = 0; i < 212; i++){
+        for (int i = 0; i < booksListM.size(); i++){
             for (int j = 0; j < booksListM.get(i).getKeywordStrings().length; j++){
                 String[] tKeyWords = booksListM.get(i).getKeywordStrings();
                 keyWords[i + j] = tKeyWords[j];
@@ -132,8 +132,14 @@ public class Library{
 
     }
 
-    public void getAllBooksWithTitleLike(){
-        
+    public static String[] getAllBooksWithTitleLike(List<Book> booksListM, String userInputM){
+        String[] books = new String[booksListM.size()];
+        for (int i = 0; i < booksListM.size(); i++){
+            if(booksListM.get(i).getTitle().toLowerCase().contains(userInputM.toLowerCase())){
+                books[i] = booksListM.get(i).getTitle();
+            }
+        }
+        return books;
     }
 
 }

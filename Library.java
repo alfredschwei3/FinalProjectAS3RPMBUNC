@@ -65,23 +65,23 @@ public class Library{
     }
 
     public static void main(String[] args) throws FileNotFoundException{
-        
+        List<Book> booksList;
+        booksList = new ArrayList<Book>();
         
         
         try(Scanner fileScanner = new Scanner(loadBooks("librarybooks.txt"))){
             String firstLine = fileScanner.nextLine();
+            
             while(fileScanner.hasNextLine()){
                 Book books = new Book();
                 books.setID(Integer.valueOf(fileScanner.nextLine()));
                 books.setTitle(fileScanner.nextLine());
                 books.setAuthor(fileScanner.nextLine());
                 books.setKeywords(fileScanner.nextLine());
-                System.out.println(books.getID());
-                System.out.println(books.getTitle());
-                System.out.println(books.getName());
-                System.out.println(books.getKeywordStrings());
+                booksList.add(books);
             }          
         }
+        System.out.println(booksList);
 
         
     

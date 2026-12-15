@@ -10,34 +10,24 @@ public Book() {
     
     }
 
-    public String setTitle(String bookTitleM){
+    public void setTitle(String bookTitleM){
         
         this.bookTitle = bookTitleM;
-
-        return bookTitle;
     }
 
-    public String setAuthor(String authorNameM) {
+    public void setAuthor(String authorNameM) {
 
         this.authorName = authorNameM;
-        
-        return this.authorName;
     }
 
-    public int setID(int IDM){
+    public void setID(int IDM){
         
         this.ID = IDM;
-        
-        return this.ID;
-
     }
 
-    public String[] setKeywords(String keywordsM){
+    public void setKeywords(String keywordsM){
 
         this.keywords = keywordsM.split(",");
-
-        return this.keywords;
-        
     }
 
     

@@ -10,8 +10,9 @@ import java.util.Scanner;
 
 public class Library{
     
-    public static void loadBooks(){
-
+    public static File loadBooks(String fileNameM){
+        File libraryBooksFile = new File(fileNameM);
+        return libraryBooksFile;
     }
     
 
@@ -54,10 +55,10 @@ public class Library{
     }
 
     public static void main(String[] args) throws FileNotFoundException{
-
-        File libraryBooksFile = new File("librarybooks.txt");
         
-        try(Scanner fileScanner = new Scanner(libraryBooksFile)){
+        
+        
+        try(Scanner fileScanner = new Scanner(loadBooks("librarybooks.txt"))){
             String firstLine = fileScanner.nextLine();
             while(fileScanner.hasNextLine()){
                 Book books = new Book();

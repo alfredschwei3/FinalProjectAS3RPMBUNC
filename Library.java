@@ -1,3 +1,19 @@
+/**
+ * The Library class. Handles storage and retrieval of books.
+ *
+ * @author Alfred Schweihofer III
+ * @email aaschwei@mtu.edu
+ * 
+ * @author Ryan Morris
+ * @email rpmorris@mtu.edu
+ *
+ * @author Ben Elven
+ * @email bdevlen@mtu.edu
+ *
+ * @date 11/15/2026
+ */
+
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;

@@ -30,6 +30,11 @@ public class Library{
                 books.setTitle(fileScanner.nextLine());
                 books.setAuthor(fileScanner.nextLine());
                 books.setKeywords(fileScanner.nextLine());
+                Scanner scanner = new Scanner(System.in);
+        System.out.println("What keyword would you like to search for?");
+        String UserInput = scanner.nextLine();
+        String[] allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
+        scanner.close();
                 booksList.add(books);
             }          
         }
@@ -94,8 +99,19 @@ public class Library{
     }
     */
 
-    public void getAllBooksWithKeyword(){
+    public static String[] getAllBooksWithKeyword(List<Book> booksListM, String userPrompt){
+        String[] bookWKeyWords = new String[booksListM.size()];
         
+        for(int i = 0; i < booksListM.size(); i++){
+            String[] TKeywords = booksListM.get(i).getKeywordStrings();
+
+            for(int j = 0; j < TKeywords.length; j++)
+            if(userPrompt.equals(TKeywords[j])){
+                
+                bookWKeyWords.add(getBookByID(booksListM.get(i).getID()));
+            }
+        }
+        return bookWKeyWords;
 
     }
 

@@ -35,6 +35,11 @@ public class Library{
         String UserInput = scanner.nextLine();
         String[] allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
         scanner.close();
+                Scanner scannerID = new Scanner(System.in);
+        System.out.println("What ID is the book you're looking for?");
+        int UserInputID = scanner.nextInt();
+        library.getBookById(booksList, UserInputID);
+        scannerID.close();
                 booksList.add(books);
             }          
         }
@@ -72,19 +77,21 @@ public class Library{
     
     }
 
-    /*
-    public void getBookById( int idNum){
-        for (int i = 1; i < libraryBooks.length - 1; i ++){
-            int strToInt = Integer.parseInt(libraryBooks[(i * 4) - 3]);
-            if(strToInt == idNum){
-                System.out.println("Book ID: " + i);
-                System.out.println(libraryBooks[(i * 4) - 2]);
-                System.out.println(libraryBooks[(i * 4) - 1]);
-                System.out.println(libraryBooks[i * 4]);
+    public static String[] getBookById(List<Book> booksListM, int bookID){
+        String[] booksbyID = new String[10];
+        for(int i = 0; i < booksListM.size(); i++){
+            if(bookID == booksListM.get(i).getID()){
+                booksbyID[0] = String.valueOf(booksListM.get(i).getID());
+                booksbyID[1] = (booksListM.get(i).getTitle());
+                booksbyID[2] = (booksListM.get(i).getName());
+                for(int j = 0; j < booksListM.get(i).getKeywordStrings().length; j++){
+                    String[] TKeyWords = booksListM.get(i).getKeywordStrings();
+                    booksbyID[j + 3] = TKeyWords[j];
+                }
             }
         }
+        return booksbyID;
     }
-    */
 
     public static String[] getAllKeywords(List<Book> booksListM){
         String[] keyWords = new String[1200];
@@ -114,14 +121,11 @@ public class Library{
 
     public static String[] getAllBooksWithKeyword(List<Book> booksListM, String userPrompt){
         String[] bookWKeyWords = new String[booksListM.size()];
-        
         for(int i = 0; i < booksListM.size(); i++){
             String[] TKeywords = booksListM.get(i).getKeywordStrings();
-
             for(int j = 0; j < TKeywords.length; j++)
             if(userPrompt.equals(TKeywords[j])){
-                
-                bookWKeyWords.add(getBookByID(booksListM.get(i).getID()));
+                bookWKeyWords.add(getBookByID(booksListM, booksListM.get(i).getID()));
             }
         }
         return bookWKeyWords;

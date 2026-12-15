@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Library{
-    
+
     public static File loadBooks(String fileNameM){
         File libraryBooksFile = new File(fileNameM);
         return libraryBooksFile;
@@ -38,8 +38,8 @@ public class Library{
     }
     */
 
-    public void getAllKeywords(){
-
+    public void getAllKeywords(ArrayList<Book> booksListM){
+        
     }
 
     /*
@@ -81,9 +81,8 @@ public class Library{
                 booksList.add(books);
             }          
         }
-        System.out.println(booksList);
 
-        
+        System.out.println(booksList);
     
     }
 

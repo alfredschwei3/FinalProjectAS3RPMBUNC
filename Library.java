@@ -26,13 +26,13 @@ public class Library{
 
     /*
     public void getBookById( int idNum){
-        for (int i = 1; i < libraryBooks.length; i ++){
-            int strToInt = Integer.parseInt(libraryBooks[i * 4]);
+        for (int i = 1; i < libraryBooks.length - 1; i ++){
+            int strToInt = Integer.parseInt(libraryBooks[(i * 4) - 3]);
             if(strToInt == idNum){
                 System.out.println("Book ID: " + i);
-                System.out.println(libraryBooks[(i * 4) + 1]);
-                System.out.println(libraryBooks[(i * 4) + 2]);
-                System.out.println(libraryBooks[(i * 4) + 3]);
+                System.out.println(libraryBooks[(i * 4) - 2]);
+                System.out.println(libraryBooks[(i * 4) - 1]);
+                System.out.println(libraryBooks[i * 4]);
             }
         }
     }
@@ -42,11 +42,21 @@ public class Library{
 
     }
 
+    /*
     public void getAllBooksByAuthor(){
-
+        for (int i = 1; i < libraryBooks.length - 1; i++){
+            if(libraryBooks[(i * 4) - 1].equals(author)){
+                System.out.println("Book ID: " + libraryBooks[(i * 4) - 2]);
+                System.out.println(libraryBooks[(i * 4) - 1]);
+                System.out.println(libraryBooks[i * 4]);
+                System.out.println(libraryBooks[(i * 4) + 1]);
+            }
+        }
     }
+    */
 
     public void getAllBooksWithKeyword(){
+        
 
     }
 

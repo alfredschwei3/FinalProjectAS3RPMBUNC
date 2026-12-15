@@ -28,13 +28,13 @@ import java.util.Scanner;
 import java.util.Set;
 
 public class Library{
+    
 
     public static void main(String[] args) throws FileNotFoundException{
         Library library = new Library();
         List<Book> booksList;
         booksList = new ArrayList<Book>();
 
-        Scanner scannerChoice = new Scanner(System.in);
         System.out.println("What would you like to search for?");
         System.out.println("1. return a list of all books in the library.");
         System.out.println("2. remove a book from the books list.");
@@ -43,50 +43,38 @@ public class Library{
         System.out.println("5. return a list of all books that were written by an author");
         System.out.println("6. return a list of all books that have a keyword");
         System.out.println("7. return a list of all books that contain a search term.");
-        int choice = scannerChoice.nextInt();
-        scannerChoice.close();
+        Scanner userScanner = new Scanner(System.in);
+        int choice = userScanner.nextInt();
 
         if(choice == 1){
-            library.getAllBooks(booksList);
+            System.out.println(getAllBooks(booksList));
         }
         else if(choice == 2){
-            Scanner scannerRemover = new Scanner(System.in);
             System.out.println("What book would you like to remove?");
-            String UserInputRemover = scannerRemover.next();
-            library.removeBook(booksList, UserInputRemover);
-            scannerRemover.close();
-        
+            library.removeBook(booksList, userScanner.next());  
+            System.out.println("Book removed");      
         }
         else if(choice == 3){
-           Scanner scannerID = new Scanner(System.in);
             System.out.println("What ID is the book you're looking for?");
-            int UserInputID = scannerID.nextInt();
-            library.getBookById(booksList, UserInputID);
-            scannerID.close();
+            System.out.println(getBookById(booksList, userScanner.nextInt()));
         }
         else if(choice == 4){
-            library.getAllKeywords(booksList);
+            System.out.println(getAllKeywords(booksList));
         }
         else if(choice == 5){
-            Scanner scannerAuthor = new Scanner(System.in);
             System.out.println("What author would you like to search for?");
-            String UserInputAuthor = scannerAuthor.next();
-            ArrayList<String> allBooksByAuthor = getAllBooksByAuthor(booksList, UserInputAuthor);
-            scannerAuthor.close();
+            ArrayList<String> allBooksByAuthor = getAllBooksByAuthor(booksList, userScanner.next());
+            System.out.println(allBooksByAuthor);
         }
         else if(choice == 6){
-            Scanner scanner = new Scanner(System.in);
             System.out.println("What keyword would you like to search for?");
-            String UserInput = scanner.nextLine();
-            ArrayList<String> allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
-            scanner.close();
+            ArrayList<String> allBooksWithKeywords = getAllBooksWithKeyword(booksList, userScanner.next());
+            System.out.println(allBooksWithKeywords);
         }
         else if(choice == 7){
-            Scanner scanner = new Scanner(System.in);
             System.out.println("What title would you like to search for?");
-            String UserInput = scanner.nextLine();
-            ArrayList<String> allBooksWithTitleLike = getAllBooksWithTitleLike(booksList, UserInput);
-            scanner.close();
+            ArrayList<String> allBooksWithTitleLike = getAllBooksWithTitleLike(booksList, userScanner.next());
+            System.out.println(allBooksWithTitleLike);
         }
         else{
             System.out.println("not a valid choice, pick again");
@@ -102,21 +90,6 @@ public class Library{
                 books.setTitle(fileScanner.nextLine());
                 books.setAuthor(fileScanner.nextLine());
                 books.setKeywords(fileScanner.nextLine());
-                Scanner scanner = new Scanner(System.in);
-        System.out.println("What keyword would you like to search for?");
-        String UserInput = scanner.nextLine();
-        ArrayList<String> allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
-        scanner.close();
-                Scanner scannerID = new Scanner(System.in);
-        System.out.println("What ID is the book you're looking for?");
-        int UserInputID = scanner.nextInt();
-        library.getBookById(booksList, UserInputID);
-        scannerID.close();
-                Scanner scannerAuthor = new Scanner(System.in);
-        System.out.println("What author would you like to search for?");
-        String UserInputAuthor = scanner.nextLine();
-        ArrayList<String> allBooksByAuthor = getAllBooksByAuthor(booksList, UserInputAuthor);
-        scannerAuthor.close();
                 booksList.add(books);
             }          
         }

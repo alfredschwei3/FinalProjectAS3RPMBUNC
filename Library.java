@@ -9,10 +9,6 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Library{
-
-    
-    
-
     
     public static void loadBooks(){
 

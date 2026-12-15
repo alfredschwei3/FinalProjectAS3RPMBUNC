@@ -50,7 +50,8 @@ public class Library{
         return libraryBooksFile;
     }
     
-
+//This code works by making a new String Array, and then collecting all of the Book Objects that are in the string
+//We made sure to set the length to < the super list of books, so that when books are removed this stays unaffected
     public static String[] getAllBooks(List<Book> booksListM){
         String[] allBooks = new String[booksListM.size()];
         for(int i = 0; i < booksListM.size(); i++){
@@ -60,7 +61,8 @@ public class Library{
         }
         return allBooks;
     }
-
+//This bit right here removes books from the super list of all book objects
+//This goes through, and looks for a book with the name that you enter, and it finds and removes that object
     public void removeBook(List<Book> booksListM, String search){
         for (int i = 0; i < booksListM.size(); i++){
             if(search .equals(booksListM.get(i).getTitle())){

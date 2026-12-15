@@ -51,12 +51,23 @@ public class Library{
     }
     
 
-    public void getAllBooks(){
+    public static String[] getAllBooks(List<Book> booksListM){
+        String[] allBooks = new String[booksListM.size()];
+        for(int i = 0; i < booksListM.size(); i++){
+            allBooks[i]=booksListM.get(i).getTitle();
+            
 
+        }
+        return allBooks;
     }
 
-    public void removeBook(){
-
+    public void removeBook(List<Book> booksListM, String search){
+        for (int i = 0; i < booksListM.size(); i++){
+            if(search .equals(booksListM.get(i).getTitle())){
+                booksListM.remove(i);
+            }
+        }
+    
     }
 
     /*

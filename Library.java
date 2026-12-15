@@ -49,7 +49,7 @@ public class Library{
                 Scanner scanner = new Scanner(System.in);
         System.out.println("What keyword would you like to search for?");
         String UserInput = scanner.nextLine();
-        String[] allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
+        ArrayList<String> allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
         scanner.close();
                 Scanner scannerID = new Scanner(System.in);
         System.out.println("What ID is the book you're looking for?");
@@ -59,7 +59,7 @@ public class Library{
                 Scanner scannerAuthor = new Scanner(System.in);
         System.out.println("What author would you like to search for?");
         String UserInputAuthor = scanner.nextLine();
-        String[] allBooksByAuthor = getAllBooksByAuthor(booksList, UserInputAuthor);
+        ArrayList<String> allBooksByAuthor = getAllBooksByAuthor(booksList, UserInputAuthor);
         scannerAuthor.close();
                 booksList.add(books);
             }          
@@ -78,10 +78,10 @@ public class Library{
     
 //This code works by making a new String Array, and then collecting all of the Book Objects that are in the string
 //We made sure to set the length to < the super list of books, so that when books are removed this stays unaffected
-    public static String[] getAllBooks(List<Book> booksListM){
-        String[] allBooks = new String[booksListM.size()];
+    public static ArrayList<String> getAllBooks(List<Book> booksListM){
+        ArrayList<String>allBooks = new ArrayList<String>();
         for(int i = 0; i < booksListM.size(); i++){
-            allBooks[i]=booksListM.get(i).getTitle();
+            allBooks.add(booksListM.get(i).getTitle());
             
 
         }
@@ -98,16 +98,16 @@ public class Library{
     
     }
 
-    public static String[] getBookById(List<Book> booksListM, int bookID){
-        String[] booksbyID = new String[10];
+    public static ArrayList<String> getBookById(List<Book> booksListM, int bookID){
+        ArrayList<String> booksbyID = new ArrayList<String>();
         for(int i = 0; i < booksListM.size(); i++){
             if(bookID == booksListM.get(i).getID()){
-                booksbyID[0] = String.valueOf(booksListM.get(i).getID());
-                booksbyID[1] = (booksListM.get(i).getTitle());
-                booksbyID[2] = (booksListM.get(i).getName());
+                booksbyID.add(String.valueOf(booksListM.get(i).getID()));
+                booksbyID.add(booksListM.get(i).getTitle());
+                booksbyID.add(booksListM.get(i).getName());
                 for(int j = 0; j < booksListM.get(i).getKeywordStrings().length; j++){
                     String[] TKeyWords = booksListM.get(i).getKeywordStrings();
-                    booksbyID[j + 3] = TKeyWords[j];
+                    booksbyID.add(TKeyWords[j]);
                 }
             }
         }
@@ -115,28 +115,34 @@ public class Library{
     }
 
     public static String[] getAllKeywords(List<Book> booksListM){
-        String[] keyWords = new String[1200];
+        ArrayList<String> keyWords = new ArrayList<String>();
         for (int i = 0; i < booksListM.size(); i++){
             for (int j = 0; j < booksListM.get(i).getKeywordStrings().length; j++){
                 String[] tKeyWords = booksListM.get(i).getKeywordStrings();
-                keyWords[j + i] = tKeyWords[j];
+                keyWords.add(tKeyWords[j]);
             }
         }
-        String[] noDupKeyWords = Arrays.stream(keyWords).distinct().toArray(String[]::new);
+        String[] keyWordsTransfer = (String[]) keyWords.toArray(new String[0]);
+        String[] noDupKeyWords = Arrays.stream(keyWordsTransfer).distinct().toArray(String[]::new);
 
         return noDupKeyWords;
     }
 
-    public static String[] getAllBooksByAuthor(List<Book> booksListM, String inputAuthor){
-        /*prompt user for author
+    /*prompt user for author
         search through every book and check the author
         if statement to check if author is the same as prompt
         if input author matches the author of a book then it adds to an arraylist
-         */
-        String[] booksFromAuthor = new String[0];
+    */
+    public static ArrayList<String> getAllBooksByAuthor(List<Book> booksListM, String inputAuthor){
+        ArrayList<String> booksFromAuthor = new ArrayList<String>();
         for (int i = 0; i < booksListM.size(); i++) {
             if(inputAuthor.equals(booksListM.get(i).getName())){
-                booksFromAuthor.add(getBooksByID(booksListM, booksListM.get(i).getID()));
+                booksFromAuthor.add(String.valueOf(booksListM.get(i).getID()));
+                booksFromAuthor.add(booksListM.get(i).getTitle());
+                booksFromAuthor.add(booksListM.get(i).getName());
+                for (int j = 0; j < booksListM.get(i).getKeywordStrings().length; j++){
+                    booksFromAuthor.add(booksListM.get(i).getKeywordStrings()[j]);
+                }
             }
         }
         return booksFromAuthor;
@@ -160,11 +166,11 @@ public class Library{
 
     }
 
-    public static String[] getAllBooksWithTitleLike(List<Book> booksListM, String userInputM){
-        String[] books = new String[booksListM.size()];
+    public static ArrayList<String> getAllBooksWithTitleLike(List<Book> booksListM, String userInputM){
+        ArrayList<String> books = new ArrayList<String>();
         for (int i = 0; i < booksListM.size(); i++){
             if(booksListM.get(i).getTitle().toLowerCase().contains(userInputM.toLowerCase())){
-                books[i] = booksListM.get(i).getTitle();
+                books.add(booksListM.get(i).getTitle());
             }
         }
         return books;

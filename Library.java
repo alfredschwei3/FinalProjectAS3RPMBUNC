@@ -56,6 +56,11 @@ public class Library{
         int UserInputID = scanner.nextInt();
         library.getBookById(booksList, UserInputID);
         scannerID.close();
+                Scanner scannerAuthor = new Scanner(System.in);
+        System.out.println("What author would you like to search for?");
+        String UserInputAuthor = scanner.nextLine();
+        String[] allBooksByAuthor = getAllBooksByAuthor(booksList, UserInputAuthor);
+        scannerAuthor.close();
                 booksList.add(books);
             }          
         }
@@ -122,18 +127,20 @@ public class Library{
         return noDupKeyWords;
     }
 
-    /*
-    public void getAllBooksByAuthor(){
-        for (int i = 1; i < libraryBooks.length - 1; i++){
-            if(libraryBooks[(i * 4) - 1].equals(author)){
-                System.out.println("Book ID: " + libraryBooks[(i * 4) - 2]);
-                System.out.println(libraryBooks[(i * 4) - 1]);
-                System.out.println(libraryBooks[i * 4]);
-                System.out.println(libraryBooks[(i * 4) + 1]);
+    public static String[] getAllBooksByAuthor(List<Book> booksListM, String inputAuthor){
+        /*prompt user for author
+        search through every book and check the author
+        if statement to check if author is the same as prompt
+        if input author matches the author of a book then it adds to an arraylist
+         */
+        String[] booksFromAuthor = new String[0];
+        for (int i = 0; i < booksListM.size(); i++) {
+            if(inputAuthor.equals(booksListM.get(i).getName())){
+                booksFromAuthor.add(getBooksByID(booksListM, booksListM.get(i).getID()));
             }
         }
+        return booksFromAuthor;
     }
-    */
 
     public static ArrayList<String> getAllBooksWithKeyword(List<Book> booksListM, String userPrompt){
         ArrayList<String> bookWKeyWords = new ArrayList<String>();

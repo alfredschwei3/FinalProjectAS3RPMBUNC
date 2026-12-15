@@ -114,7 +114,7 @@ public class Library{
         for (int i = 0; i < booksListM.size(); i++){
             for (int j = 0; j < booksListM.get(i).getKeywordStrings().length; j++){
                 String[] tKeyWords = booksListM.get(i).getKeywordStrings();
-                keyWords[i + j] = tKeyWords[j];
+                keyWords[j + i] = tKeyWords[j];
             }
         }
         String[] noDupKeyWords = Arrays.stream(keyWords).distinct().toArray(String[]::new);
@@ -135,13 +135,18 @@ public class Library{
     }
     */
 
-    public static String[] getAllBooksWithKeyword(List<Book> booksListM, String userPrompt){
-        String[] bookWKeyWords = new String[booksListM.size()];
+    public static ArrayList<String> getAllBooksWithKeyword(List<Book> booksListM, String userPrompt){
+        ArrayList<String> bookWKeyWords = new ArrayList<String>();
         for(int i = 0; i < booksListM.size(); i++){
             String[] TKeywords = booksListM.get(i).getKeywordStrings();
-            for(int j = 0; j < TKeywords.length; j++)
+            for(int j = 0; j < TKeywords.length; j += 4)
             if(userPrompt.equals(TKeywords[j])){
-                bookWKeyWords.add(getBookByID(booksListM, booksListM.get(i).getID()));
+                bookWKeyWords.add(String.valueOf(booksListM.get(i).getID()));
+                bookWKeyWords.add(booksListM.get(i).getTitle()); 
+                bookWKeyWords.add(booksListM.get(i).getName());
+                for (int k = 0; k < booksListM.get(i).getKeywordStrings().length; k++){
+                    bookWKeyWords.add(booksListM.get(i).getKeywordStrings()[k]);
+                }
             }
         }
         return bookWKeyWords;

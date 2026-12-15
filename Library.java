@@ -38,8 +38,13 @@ public class Library{
     }
     */
 
-    public void getAllKeywords(ArrayList<Book> booksListM){
-        
+    public static String[] getAllKeywords(List<Book> booksListM){
+        String[] keyWords;
+        for(int i = 0; i == booksListM.size(); i++){
+            booksListM.get(i).getKeywordStrings();
+
+        }
+        return booksListM.get(0).getKeywordStrings();
     }
 
     /*
@@ -65,8 +70,11 @@ public class Library{
     }
 
     public static void main(String[] args) throws FileNotFoundException{
+        Library library = new Library();
         List<Book> booksList;
         booksList = new ArrayList<Book>();
+
+        
         
         
         try(Scanner fileScanner = new Scanner(loadBooks("librarybooks.txt"))){
@@ -82,7 +90,10 @@ public class Library{
             }          
         }
 
-        System.out.println(booksList);
+        String[] keyWords = getAllKeywords(booksList);
+        System.out.println(keyWords[0]);
+        System.out.println(keyWords[1]);
+        
     
     }
 

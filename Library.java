@@ -44,14 +44,17 @@ public class Library{
         System.out.println("6. return a list of all books that have a keyword");
         System.out.println("7. return a list of all books that contain a search term.");
         int choice = scannerChoice.nextInt();
-        library.getBookById(booksList, UserInputID);
         scannerChoice.close();
 
         if(choice == 1){
-            library.getAllBooks();
+            library.getAllBooks(booksList);
         }
         else if(choice == 2){
-            library.removeBook();
+            Scanner scannerRemover = new Scanner(System.in);
+            System.out.println("What book would you like to remove?");
+            String UserInputRemover = scannerRemover.next();
+            library.removeBook(booksList, UserInputRemover);
+            scannerRemover.close();
         
         }
         else if(choice == 3){
@@ -62,27 +65,31 @@ public class Library{
             scannerID.close();
         }
         else if(choice == 4){
-            library.getAllKeywords();
+            library.getAllKeywords(booksList);
         }
         else if(choice == 5){
             Scanner scannerAuthor = new Scanner(System.in);
             System.out.println("What author would you like to search for?");
-            String UserInputAuthor = scannerAuthor.nextLine();
-            String[] allBooksByAuthor = getAllBooksByAuthor(booksList, UserInputAuthor);
+            String UserInputAuthor = scannerAuthor.next();
+            ArrayList<String> allBooksByAuthor = getAllBooksByAuthor(booksList, UserInputAuthor);
             scannerAuthor.close();
         }
         else if(choice == 6){
             Scanner scanner = new Scanner(System.in);
             System.out.println("What keyword would you like to search for?");
             String UserInput = scanner.nextLine();
-            String[] allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
+            ArrayList<String> allBooksWithKeywords = getAllBooksWithKeyword(booksList, UserInput);
             scanner.close();
         }
         else if(choice == 7){
-            library.getAllBooksWithTitleLike();
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("What title would you like to search for?");
+            String UserInput = scanner.nextLine();
+            ArrayList<String> allBooksWithTitleLike = getAllBooksWithTitleLike(booksList, UserInput);
+            scanner.close();
         }
         else{
-            System.out.println("not a valid choice, pick again")
+            System.out.println("not a valid choice, pick again");
         }
         
         

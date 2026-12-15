@@ -98,6 +98,12 @@ public class Library{
     
     }
 
+    /*
+    finds the book data with the coresponding ID to the users input
+    @param booksListM the book list imported for our own use
+    @param bookID the ID the user is searching for
+    @return booksbyID all the data on the books with the coresponding ID
+    */
     public static ArrayList<String> getBookById(List<Book> booksListM, int bookID){
         ArrayList<String> booksbyID = new ArrayList<String>();
         for(int i = 0; i < booksListM.size(); i++){
@@ -114,6 +120,11 @@ public class Library{
         return booksbyID;
     }
 
+    /*
+    gets a list of all of the keywords found in the book list
+    @param booksListM the book list imported for our own use
+    @return noDupKeyWords all of the keywords excluding duplicates
+    */
     public static String[] getAllKeywords(List<Book> booksListM){
         ArrayList<String> keyWords = new ArrayList<String>();
         for (int i = 0; i < booksListM.size(); i++){
@@ -148,6 +159,12 @@ public class Library{
         return booksFromAuthor;
     }
 
+    /*
+    gets all books with the coresponding keyword
+    @param booksListM the book list imported for our own use
+    @param userPrompt the users input
+    @return bookWKeyWords all books with the coresponding keyword
+    */
     public static ArrayList<String> getAllBooksWithKeyword(List<Book> booksListM, String userPrompt){
         ArrayList<String> bookWKeyWords = new ArrayList<String>();
         for(int i = 0; i < booksListM.size(); i++){
@@ -166,6 +183,12 @@ public class Library{
 
     }
 
+    /*
+    Finds all books with titles like user prompt
+    @param booksListM the book list imported for our own use
+    @param userInputM the users input
+    @return books all of the books with a title similar to the user input
+    */
     public static ArrayList<String> getAllBooksWithTitleLike(List<Book> booksListM, String userInputM){
         ArrayList<String> books = new ArrayList<String>();
         for (int i = 0; i < booksListM.size(); i++){
